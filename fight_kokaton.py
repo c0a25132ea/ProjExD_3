@@ -239,6 +239,7 @@ def main():
                         pg.display.update()
                         beams[j] = None
                         bombs[i] = None
+                        
         bombs = [bomb for bomb in bombs if bomb is not None]  # Noneの爆弾をリストから削除
         beams = [beam for beam in beams if beam is not None]
         beams = [beam for beam in beams if check_bound(beam.rct) == (True, True)] # 画面外のを削除する
