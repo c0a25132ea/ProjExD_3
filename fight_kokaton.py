@@ -141,11 +141,36 @@ class Bomb:
         screen.blit(self.img, self.rct)
 
 
+class Score:
+    """
+    打ち落とした爆弾の数をスコアとして表示するクラス
+    """
+    def __init__(self):
+        """
+        スコア表示用のフォント，文字色，初期スコアを設定する
+        """
+        self.fonto = pg.font.Font(None, 50)
+        self.fonto_color = (0, 0, 255)  # 青色設定
+        self.score = 0
+        self.img = self.fonto.render(f"Score: {self.score}", 0, self.fonto_color)
+        self.rct = self.img.get_rect()
+        self.rct.center = (100, HEIGHT - 50)  # 画面左下
+
+    def update(self, screen: pg.Surface):
+        """
+        現在のスコアを表示する文字列Surfaceを生成し, 画面に描画する
+        引数 screen：画面Surface
+        """
+        self.img = self.fonto.render(f"Score: {self.score}", 0, self.fonto_color)
+        screen.blit(self.img, self.rct)
+
+
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
     bg_img = pg.image.load("fig/pg_bg.jpg")
     bird = Bird((300, 200))
+    score = Score()
     # bomb = Bomb((255, 0, 0), 10)
     bombs = [Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
     beam = None  # ゲーム初期化時にはビームは存在しない
@@ -175,6 +200,7 @@ def main():
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):
                     bird.change_img(6, screen)
+                    score.score += 1
                     pg.display.update()
                     beam = None
                     bombs[i] = None
@@ -186,6 +212,7 @@ def main():
             beam.update(screen)   
         for bomb in bombs:
             bomb.update(screen)
+        score.update(screen)
         pg.display.update()
         tmr += 1
         clock.tick(50)
